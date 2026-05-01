@@ -1,29 +1,41 @@
 import argparse
+from datapipelineproject.ingestion.ingest import ingest_data
 
 def main():
     parser = argparse.ArgumentParser(
-        description="DataPipelineProject: AI/ML Data & Annotation Pipeline System"
+        description="DataPipelineProject: AI/ML Pipeline System"
     )
 
     parser.add_argument(
         "command",
-        choices=["hello", "ingest", "process", "train", "report"],
-        help="Command to run"
+        choices=["hello", "ingest", "process", "train", "report"]
+    )
+
+    parser.add_argument(
+        "--file",
+        type=str,
+        help="Path to input file"
     )
 
     args = parser.parse_args()
 
     if args.command == "hello":
-        print("DataPipelineProject is running successfully 🚀")
+        print("DataPipelineProject is running 🚀")
+
     elif args.command == "ingest":
-        print("Ingesting data into pipeline...")
+        if not args.file:
+            print("⚠️ Please provide --file")
+        else:
+            ingest_data(args.file)
+
     elif args.command == "process":
         print("Processing data...")
+
     elif args.command == "train":
-        print("Training ML model...")
+        print("Training model...")
+
     elif args.command == "report":
         print("Generating report...")
-
 
 if __name__ == "__main__":
     main()
