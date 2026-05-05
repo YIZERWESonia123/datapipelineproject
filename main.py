@@ -1,5 +1,6 @@
 import argparse
 from datapipelineproject.ingestion.ingest import ingest_data
+from datapipelineproject.processing.process import process_data
 
 def main():
     parser = argparse.ArgumentParser(
@@ -29,13 +30,17 @@ def main():
             ingest_data(args.file)
 
     elif args.command == "process":
-        print("Processing data...")
+        if not args.file:
+            print("⚠️ Please provide --file")
+        else:
+            process_data(args.file)
 
     elif args.command == "train":
         print("Training model...")
 
     elif args.command == "report":
         print("Generating report...")
+
 
 if __name__ == "__main__":
     main()
